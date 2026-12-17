@@ -8,18 +8,25 @@ const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(
 const palette = {
   2026:'#c44122',2025:'#057e79',2024:'#7151c6',2023:'#cc8000',2022:'#126abc',
   2021:'#bd317d',2020:'#448328',2019:'#913a26',2018:'#029bb4',2017:'#aa4bc2',
-  2015:'#ba9a08',2014:'#3244a6',2013:'#e45b89',2012:'#135e3c',2011:'#ea782e'
+  2015:'#ba9a08',2014:'#3244a6',2013:'#e45b89',2012:'#135e3c',2011:'#ea782e',2010:'#547981',2007:'#974c80',1997:'#3369a0'
 };
 const color = y => palette[y] || 'hsl('+((y*137)%360)+' 65% 42%)';
 for(const y of unique(trips.map(t=>t[0]))){
   year.add(new Option(y,y));
   const chip=document.createElement('button');
-  chip.textContent=y;
+  const count=trips.filter(t=>t[0]===y).length;
+  chip.dataset.year=String(y);
+  chip.innerHTML=y+' <span>'+count+'</span>';
+  chip.setAttribute('aria-label',y+' · '+count+(count===1?' journey':' journeys'));
   chip.style.setProperty('--year',color(y));
   chip.onclick=()=>{year.value=year.value===String(y)?'':String(y);filter()};
   $('#years').append(chip);
 }
-$('#stats').innerHTML = [[trips.length,'Journeys'],[countries(trips).length,'Countries'],[unique(trips.flatMap(t=>t[3].map(p=>p[0]))).length,'Places']].map(([n,k])=>'<span><strong>'+n+'</strong>'+k+'</span>').join('');
+function updateStats(rows){
+  const places=unique(rows.flatMap(t=>t[3].map(([place,country])=>country+'|'+place)));
+  const stats=[[rows.length,'Journey','Journeys'],[countries(rows).length,'Country','Countries'],[places.length,'Place','Places']];
+  $('#stats').innerHTML=stats.map(([n,one,many])=>'<span><strong>'+n+'</strong>'+(n===1?one:many)+'</span>').join('');
+}
 const map = L.map('map',{zoomControl:false,zoomSnap:0.1,zoomDelta:1,minZoom:0,maxZoom:10,maxBounds:[[-85,-190],[85,190]],attributionControl:false}).setView([35,20],2);
 L.control.zoom({position:'topright'}).addTo(map);
 L.control.attribution({prefix:false}).addAttribution('<a href="https://www.naturalearthdata.com/">Natural Earth</a> · <a href="https://leafletjs.com/">Leaflet</a>').addTo(map);
@@ -82,9 +89,10 @@ function render(){
   const q=norm(search.value);
   visible=trips.filter(t=>(!subset||subset.has(t))&&(!year.value||String(t[0])===year.value)&&norm([t[2],...t[3].flatMap(p=>p.slice(0,2))].join(' ')).includes(q));
   if(reverse)visible.reverse().sort((a,b)=>Number(!a[0])-Number(!b[0]));
+  updateStats(visible);
   land?.setStyle(style);
   list.replaceChildren();
-  for(const chip of $('#years').children) chip.setAttribute('aria-pressed',String(year.value===chip.textContent));
+  for(const chip of $('#years').children) chip.setAttribute('aria-pressed',String(year.value===chip.dataset.year));
   $('#status').textContent=visible.length?visible.length+(visible.length===1?' journey':' journeys'):'No journeys found';
   if(!subset&&!q&&!year.value&&!selected) $('#status').insertAdjacentHTML('beforeend','<span>≈ approximate date</span>');
   if(subset||q||year.value||selected){

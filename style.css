@@ -55,8 +55,8 @@ main{grid-template-columns:100%;grid-template-rows:40% 60%}
 }
 @media(max-height:500px){header{display:none}main{grid-template-columns:1fr 48%;grid-template-rows:100%}#key{display:none}}
 
-#years{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:12px}
-#years button{display:flex;align-items:center;justify-content:center;gap:5px;border:1px solid transparent;border-radius:5px;padding:5px 0;font-size:12px;font-variant-numeric:tabular-nums}
+#years{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:12px}
+#years button{display:flex;align-items:center;justify-content:center;gap:4px;border:1px solid transparent;border-radius:5px;padding:5px 0;font-size:12px;font-variant-numeric:tabular-nums}
 #years button:before,h3:before{content:'';display:inline-block;width:10px;height:10px;background:var(--year);border-radius:50%}
 #years button:hover,#years button[aria-pressed=true]{border-color:var(--year);background:white;color:var(--ink);font-weight:bold}
 h3{color:var(--ink)}h3:before{margin-right:8px}
@@ -67,3 +67,9 @@ h3{color:var(--ink)}h3:before{margin-right:8px}
 .leaflet-tooltip{max-width:min(260px,70vw);white-space:normal}
 @media(max-width:760px){#years{margin-top:5px;gap:1px}#years button{padding:4px 0}#status{margin-top:4px}}
 @media(max-height:600px){aside{overflow:auto}#list{flex:none;overflow:visible}}
+
+#years button span{font-size:11px;line-height:17px;min-width:17px;padding:0 2px;background:#e6ebe2;color:#234b49;border-radius:5px;font-weight:bold}
+#years button[aria-pressed=true] span{background:var(--ink);color:white}
+@media(min-width:1350px){#years{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:350px){#years button{gap:2px;font-size:11px}#years button:before{width:7px;height:7px}}
+@media(max-height:740px) and (max-width:760px){aside{overflow:auto}#list{flex:none;overflow:visible}}

@@ -3,19 +3,19 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Journeys · Ehsan’s travel atlas</title>
 <meta name="description" content="Explore Ehsan’s journeys on a world map and travel timeline, from 2008 onwards.">
-<link rel="stylesheet" href="vendor/leaflet.css"><link rel="stylesheet" href="style.css">
-<script defer src="vendor/leaflet.js"></script><script defer src="vendor/topo.js"></script><script defer src="trips.js"></script><script defer src="app.js"></script>
+<link rel="stylesheet" href="vendor/leaflet.css"><link rel="stylesheet" href="style.css?v=2">
+<script defer src="vendor/leaflet.js"></script><script defer src="vendor/topo.js"></script><script defer src="trips.js?v=2"></script><script defer src="app.js?v=2"></script>
 </head><body>
 <header><svg viewBox="0 0 50 50" width="46" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="25" cy="25" r="22"/><ellipse cx="25" cy="25" rx="11" ry="22"/><path d="M3 25H47M25 3V47M7 13Q25 23 43 13M7 37Q25 27 43 37"/><path d="M4 35L46 13" stroke="#dc5837" stroke-width="4"/></svg>
-<div><h1>Journeys</h1><small>EHSAN’S TRAVEL ATLAS</small></div><div id="stats"></div></header>
+<div><h1>Journeys</h1><small>EHSAN’S TRAVEL ATLAS</small></div><div id="stats" title="Documented journeys only"></div></header>
 <main><section id="atlas" aria-label="Travel map">
 <div id="map"></div>
 <button id="reset">↺ &nbsp; World view</button>
-<div id="key"><i></i> Visited country &nbsp; <b>3</b> Journeys in area</div>
+<div id="key"><i></i> Visited country &nbsp; <b>3</b> Records in area</div>
 </section>
 <aside>
 <div id="tools"><div class="row"><h2>Timeline</h2><button id="order">Newest first ↓</button></div>
 <div class="row"><input type="search" placeholder="Search places" aria-label="Search places"><select aria-label="Filter by year"><option value="">All years</option></select></div>
-<div id="status" aria-live="polite"></div></div>
+<div class="scope"><label><input id="verified" type="checkbox"> Documented only</label><span>≈ approximate date</span></div><div id="status" aria-live="polite"></div></div>
 <div id="list"></div></aside></main>
 </body></html>

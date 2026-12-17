@@ -1,6 +1,6 @@
 // Year, date label, journey, [place, country, latitude, longitude] stops, optional note and status.
 const trips = [
-[2026,"Nov","Hamburg",[["Hamburg","Germany",53.55,9.99]],""],
+[2026,"28–29 Nov","Bremen via Hamburg",[["Hamburg","Germany",53.55,9.99],["Bremen","Germany",53.08,8.8]],"Bremen was the main destination. The FlixTrain tickets covered Berlin to Hamburg and back."],
 [2026,"Nov","Yucatán Peninsula",[["Cancún","Mexico",21.16,-86.85],["Holbox","Mexico",21.52,-87.38],["Valladolid","Mexico",20.69,-88.2],["Mérida","Mexico",20.97,-89.62],["Bacalar","Mexico",18.68,-88.39],["Playa del Carmen","Mexico",20.63,-87.07]],"A circuit from Cancún through the peninsula, with an island stop on Holbox and a stretch along the Caribbean coast."],
 [2026,"Oct","Rome",[["Rome","Italy",41.9,12.5]]],
 [2026,"Jun","Hamburg",[["Hamburg","Germany",53.55,9.99]],""],

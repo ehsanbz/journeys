@@ -38,7 +38,7 @@ const trips = [
 [2023,"Mar","Hamburg & Bremen",[["Hamburg","Germany",53.55,9.99],["Bremen","Germany",53.08,8.8]],""],
 [2023,"Mar","Prague",[["Prague","Czechia",50.08,14.44]],"A third visit to Prague."],
 [2022,"Dec ≈","Augsburg, Munich & Lindau",[["Augsburg","Germany",48.37,10.9],["Munich","Germany",48.14,11.58],["Lindau","Germany",47.55,9.69]],"The route order is unknown."],
-[2022,"Oct","Essen & Cologne",[["Essen","Germany",51.46,7.01],["Cologne","Germany",50.94,6.96]],"","unconfirmed"],
+[2022,"Oct","Essen & Cologne",[["Essen","Germany",51.46,7.01],["Cologne","Germany",50.94,6.96]],""],
 [2022,"Jul","Mallorca",[["Mallorca","Spain",39.62,2.98]]],
 [2022,"Jun","Hamburg to Berlin via Bremen",[["Hamburg","Germany",53.55,9.99],["Bremen","Germany",53.08,8.8],["Berlin","Germany",52.52,13.405]],""],
 [2022,"May","Tehran",[["Tehran","Iran",35.69,51.39]],"A third journey back to Iran."],

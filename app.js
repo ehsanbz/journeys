@@ -20,8 +20,12 @@ fetch('vendor/world.json').then(r=>r.json()).then(data=>{
     if(properties.name==='Antarctica') continue;
     for(const poly of g.type==='Polygon'?[g.coordinates]:g.coordinates){
       for(const ring of poly){
-        const east=ring.some(([x])=>x>179 && x<180);
-        if(east) for(const point of ring) if(point[0]===-180) point[0]=180;
+        for(let i=1;i<ring.length;i++){
+          const jump=ring[i][0]-ring[i-1][0];
+          if(Math.abs(jump)>180) ring[i][0]-=360*Math.sign(jump);
+        }
+        const mid=ring.reduce((sum,p)=>sum+p[0],0)/ring.length;
+        if(Math.abs(mid)>180) for(const p of ring) p[0]-=360*Math.sign(mid);
       }
     }
   }
@@ -101,4 +105,5 @@ $('#reset').onclick=reset;
 $('#order').onclick=()=>{reverse=!reverse;$('#order').textContent=reverse?'Oldest first ↑':'Newest first ↓';render()};
 new ResizeObserver(()=>{map.invalidateSize();frame(selected?[selected]:visible)}).observe($('#atlas'));
 reset();
+
 

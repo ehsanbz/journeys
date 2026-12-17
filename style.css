@@ -20,10 +20,10 @@ button:hover{color:var(--rust)}
 #reset{top:20px}
 #key{bottom:25px;gap:7px;font-size:12px;font-weight:normal}
 i{width:13px;height:13px;background:#e4b974;border:1px solid #b78a47}
-b,.pin{border-radius:50%;background:#c94726;color:white;display:grid;place-items:center}
+b,.pin{border-radius:50%;background:var(--ink);color:white;display:grid;place-items:center}
 b{width:19px;height:19px;font-size:11px}
 .pin{font:bold 13px Arial;border:2px solid #fff9eb;box-shadow:0 2px 6px #173a3a50}
-.pin:hover,.pin:focus,.chosen{background:#123b3b;outline:4px solid #ffffff88}
+.pin:hover,.pin:focus,.chosen{outline:3px solid #123b3b;outline-offset:2px}
 .leaflet-bar{border:0!important;margin:20px!important}
 .leaflet-bar a{color:var(--ink);background:var(--paper)}
 aside{display:flex;flex-direction:column;min-height:0}
@@ -54,11 +54,16 @@ main{grid-template-columns:100%;grid-template-rows:40% 60%}
 #list{padding-left:17px}h3{padding-top:12px}.trip{padding-top:10px;padding-bottom:10px}
 }
 @media(max-height:500px){header{display:none}main{grid-template-columns:1fr 48%;grid-template-rows:100%}#key{display:none}}
-.scope{display:flex;align-items:center;justify-content:space-between;font-size:12px;margin-top:10px;gap:6px}
-.scope label{cursor:pointer;display:flex;align-items:center;gap:5px}
-#verified{width:15px;height:15px;margin:0;accent-color:var(--ink);cursor:pointer}
-em{font-style:normal;font-weight:bold;color:#535d72}
-.pin.pending{background:#57677b;border-style:dashed}
-#stats{position:relative}
-#stats:after{content:"Documented only";position:absolute;right:0;top:100%;font-size:10px;color:#516865}
-@media(max-width:760px){#stats:after{font-size:9px}#status{margin-top:5px}}
+
+#years{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:12px}
+#years button{display:flex;align-items:center;justify-content:center;gap:5px;border:1px solid transparent;border-radius:5px;padding:5px 0;font-size:12px;font-variant-numeric:tabular-nums}
+#years button:before,h3:before{content:'';display:inline-block;width:10px;height:10px;background:var(--year);border-radius:50%}
+#years button:hover,#years button[aria-pressed=true]{border-color:var(--year);background:white;color:var(--ink);font-weight:bold}
+h3{color:var(--ink)}h3:before{margin-right:8px}
+.trip:before,.active:before{background:var(--year);border-color:var(--year)}
+.pin span,#key b{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#fffdf6;color:#123b3b}
+#key b{border:3px solid #057e79}
+#key{max-width:calc(100% - 40px);flex-wrap:wrap}
+.leaflet-tooltip{max-width:min(260px,70vw);white-space:normal}
+@media(max-width:760px){#years{margin-top:5px;gap:1px}#years button{padding:4px 0}#status{margin-top:4px}}
+@media(max-height:600px){aside{overflow:auto}#list{flex:none;overflow:visible}}

@@ -2,19 +2,30 @@ const $ = s => document.querySelector(s);
 const search = $('input'), year = $('select'), list = $('#list');
 const unique = a => [...new Set(a)];
 const countries = rows => unique(rows.flatMap(t => t[3].map(p => p[1])));
-const documented = rows => rows.filter(t=>!t[5]);
-const confirmed = documented(trips);
 const coords = p => p.slice(2);
 const points = rows => rows.flatMap(t => t[3].map(coords));
 const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
-for(const y of unique(trips.map(t=>t[0]))) year.add(new Option(y || 'Undated',y));
-$('#stats').innerHTML = [[confirmed.length,'Journeys'],[countries(confirmed).length,'Countries'],[unique(confirmed.flatMap(t=>t[3].map(p=>p[0]))).length,'Places']].map(([n,k])=>'<span><strong>'+n+'</strong>'+k+'</span>').join('');
+const palette = {
+  2026:'#c44122',2025:'#057e79',2024:'#7151c6',2023:'#cc8000',2022:'#126abc',
+  2021:'#bd317d',2020:'#448328',2019:'#913a26',2018:'#029bb4',2017:'#aa4bc2',
+  2015:'#ba9a08',2014:'#3244a6',2013:'#e45b89',2012:'#135e3c',2011:'#ea782e'
+};
+const color = y => palette[y] || 'hsl('+((y*137)%360)+' 65% 42%)';
+for(const y of unique(trips.map(t=>t[0]))){
+  year.add(new Option(y,y));
+  const chip=document.createElement('button');
+  chip.textContent=y;
+  chip.style.setProperty('--year',color(y));
+  chip.onclick=()=>{year.value=year.value===String(y)?'':String(y);filter()};
+  $('#years').append(chip);
+}
+$('#stats').innerHTML = [[trips.length,'Journeys'],[countries(trips).length,'Countries'],[unique(trips.flatMap(t=>t[3].map(p=>p[0]))).length,'Places']].map(([n,k])=>'<span><strong>'+n+'</strong>'+k+'</span>').join('');
 const map = L.map('map',{zoomControl:false,zoomSnap:0.1,zoomDelta:1,minZoom:0,maxZoom:10,maxBounds:[[-85,-190],[85,190]],attributionControl:false}).setView([35,20],2);
 L.control.zoom({position:'topright'}).addTo(map);
 L.control.attribution({prefix:false}).addAttribution('<a href="https://www.naturalearthdata.com/">Natural Earth</a> · <a href="https://leafletjs.com/">Leaflet</a>').addTo(map);
 const pins = L.layerGroup().addTo(map);
 let land, selected, subset, reverse=false, visible=trips;
-const style = f => ({color:'#889f8f',weight:.65,fillOpacity:1,fillColor:countries(documented(visible)).includes(f.properties.name)?'#e4b974':countries(visible).includes(f.properties.name)?'#c2cacc':'#f6f2e4'});
+const style = f => ({color:'#889f8f',weight:.65,fillOpacity:1,fillColor:countries(visible).includes(f.properties.name)?'#e4b974':'#f6f2e4'});
 fetch('vendor/world.json').then(r=>r.json()).then(data=>{
   const world=topojson.feature(data,data.objects.countries);
   // Keep date-line vertices on the same side as the rest of each polygon.
@@ -50,9 +61,12 @@ function draw(){
   }
   for(const g of groups){
     const rows=[...g.rows], n=rows.length, size=n>1?34:22;
-    const label=[...g.places].join(', ')+(rows.every(t=>t[5])?' (unconfirmed)':'');
-    const icon=L.divIcon({className:'pin'+(rows.every(t=>t[5])?' pending':'')+(selected?' chosen':''),iconSize:[size,size],html:n>1?String(n):'•'});
+    const years=unique(rows.map(t=>t[0])).sort((a,b)=>b-a);
+    const label=[...g.places].join(', ')+' · '+years.join(', ');
+    const paint=years.length===1?color(years[0]):'conic-gradient('+years.map((y,i)=>color(y)+' '+100*i/years.length+'% '+100*(i+1)/years.length+'%').join(',')+')';
+    const icon=L.divIcon({className:'pin'+(selected?' chosen':''),iconSize:[size,size],html:n>1?'<span>'+n+'</span>':''});
     const marker=L.marker(g.loc,{icon,title:label,alt:label}).addTo(pins);
+    marker.getElement().style.background=paint;
     marker.getElement().setAttribute('aria-label',label);
     marker.bindTooltip(label,{permanent:!!selected && groups.length<=3,direction:'top',offset:[0,-10]});
     marker.on('click',()=>{
@@ -66,24 +80,27 @@ function draw(){
 map.on('zoomend',draw);
 function render(){
   const q=norm(search.value);
-  visible=trips.filter(t=>(!$('#verified').checked||!t[5])&&(!subset||subset.has(t))&&(!year.value||String(t[0])===year.value)&&norm([t[2],...t[3].flatMap(p=>p.slice(0,2))].join(' ')).includes(q));
+  visible=trips.filter(t=>(!subset||subset.has(t))&&(!year.value||String(t[0])===year.value)&&norm([t[2],...t[3].flatMap(p=>p.slice(0,2))].join(' ')).includes(q));
   if(reverse)visible.reverse().sort((a,b)=>Number(!a[0])-Number(!b[0]));
   land?.setStyle(style);
   list.replaceChildren();
-  $('#status').textContent=visible.length?visible.length+(visible.length===1?' record · ':' records · ')+(visible.length-documented(visible).length)+' unconfirmed':'No journeys found';
-  if(subset||q||year.value||selected||$('#verified').checked){
+  for(const chip of $('#years').children) chip.setAttribute('aria-pressed',String(year.value===chip.textContent));
+  $('#status').textContent=visible.length?visible.length+(visible.length===1?' journey':' journeys'):'No journeys found';
+  if(!subset&&!q&&!year.value&&!selected) $('#status').insertAdjacentHTML('beforeend','<span>≈ approximate date</span>');
+  if(subset||q||year.value||selected){
     const clear=document.createElement('button');clear.textContent='Clear all ×';clear.onclick=reset;$('#status').append(clear);
   }
   let prev;
   for(const t of visible){
     const [y,date,name,stops,note]=t;
     if(prev!==y){
-      const h=document.createElement('h3');h.textContent=y||'Undated';list.append(h);prev=y;
+      const h=document.createElement('h3');h.style.setProperty('--year',color(y));h.textContent=y;list.append(h);prev=y;
     }
     const btn=document.createElement('button');
+    btn.style.setProperty('--year',color(y));
     btn.className='trip'+(selected===t?' active':'');
     btn.setAttribute('aria-expanded',selected===t);
-    btn.innerHTML='<span class="title">'+name+'</span><span class="meta">'+date+' · '+countries([t]).join(' / ')+(t[5]?' · <em>Unconfirmed</em>':'')+'</span>';
+    btn.innerHTML='<span class="title">'+name+'</span><span class="meta">'+date+' · '+countries([t]).join(' / ')+'</span>';
     if(selected===t){
       const desc=[stops.length>1?stops.map(p=>p[0]).join(' · '):'',note].filter(Boolean).join('<br>');
       btn.innerHTML+='<span class="detail">'+(desc||'Shown on the map')+'</span>';
@@ -101,8 +118,8 @@ function render(){
   list.scrollTop=0;draw();
 }
 function filter(){selected=subset=null;render();frame(visible)}
-function reset(){$('#verified').checked=false;search.value=year.value='';filter()}
-search.oninput=year.onchange=$('#verified').onchange=filter;
+function reset(){search.value=year.value='';filter()}
+search.oninput=year.onchange=filter;
 $('#reset').onclick=reset;
 $('#order').onclick=()=>{reverse=!reverse;$('#order').textContent=reverse?'Oldest first ↑':'Newest first ↓';render()};
 new ResizeObserver(()=>{map.invalidateSize();frame(selected?[selected]:visible)}).observe($('#atlas'));

@@ -16,8 +16,6 @@ Preview with a local static HTTP server, for example `python -m http.server 8000
 
 The site uses [Leaflet](https://leafletjs.com/), [TopoJSON Client](https://github.com/topojson/topojson-client) and [World Atlas](https://github.com/topojson/world-atlas) with public-domain [Natural Earth](https://www.naturalearthdata.com/) country boundaries. Licenses are in vendor/. No map keys or external tile requests are needed.
 
-## Evidence and totals
+## Year colors
 
-The header counts documented journeys, countries and places only. Unconfirmed records appear in the timeline for historical coverage and can be hidden with **Documented only**. They include past bookings and travel plans without evidence of completion. Slate markers indicate groups containing only unconfirmed records. Mixed groups include both types. The map highlights countries with a documented destination in gold. Countries with only unconfirmed records appear in gray. Routine transit connections are generally omitted.
-
-Multi-city trips are grouped when supported by the archive. Future itineraries and private source links are excluded. Append "unconfirmed" after the note field for an unverified record.
+Each year has a matching timeline dot and map color. Select a year in the color guide to filter the map and timeline. Select it again to see all years. Multicolor rings show the years represented in a cluster, with one segment per year. The number inside counts journeys.

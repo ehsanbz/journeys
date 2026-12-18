@@ -73,3 +73,24 @@ h3{color:var(--ink)}h3:before{margin-right:8px}
 @media(min-width:1350px){#years{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(max-width:350px){#years button{gap:2px;font-size:11px}#years button:before{width:7px;height:7px}}
 @media(max-height:740px) and (max-width:760px){aside{overflow:auto}#list{flex:none;overflow:visible}}
+
+#stats button{padding:0;text-align:left;color:var(--rust)}
+#stats button span{text-decoration:underline;text-underline-offset:3px}
+#stats button strong{color:var(--ink)}
+#destinations{width:min(810px,94vw);max-height:88dvh;border:0;border-radius:14px;background:var(--paper);color:var(--ink);padding:0 24px 24px}
+#destinations::backdrop{background:#10292788}
+#destinations .row{position:sticky;top:0;background:var(--paper);padding:18px 0;z-index:1}
+#close{font-size:24px;width:40px;height:40px}
+#destinations p{font-size:14px;line-height:1.55;margin-bottom:12px}
+#destinations h3{margin-bottom:6px}
+#destinations h3:before{display:none}
+#annual{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 26px}
+#annual button{display:grid;grid-template-columns:42px 1fr 24px;gap:7px;align-items:center;text-align:right;padding:8px 0;font-variant-numeric:tabular-nums}
+#annual span,#annual em{display:block;border-radius:6px;height:9px;background:#e6ebe2}
+#annual em{background:var(--year)}
+#directory{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px;align-items:start}
+#directory details{border-top:1px solid var(--line);padding:12px 0}
+#directory summary{cursor:pointer;font-weight:bold}
+#directory button{padding:10px 10px 2px 0;font-size:14px;text-align:left}
+@media(max-width:600px){#directory,#annual{grid-template-columns:1fr}#destinations{padding:0 16px 18px}#stats span{letter-spacing:0}header svg{display:none}}
+@media(max-width:400px){header small{display:none}header{padding:10px 8px}#stats{gap:6px}h1{font-size:22px}}

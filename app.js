@@ -22,10 +22,71 @@ for(const y of unique(trips.map(t=>t[0]))){
   chip.onclick=()=>{year.value=year.value===String(y)?'':String(y);filter()};
   $('#years').append(chip);
 }
+function destinationStats(rows){
+  const result=new Map();
+  for(const trip of rows){
+    for(const [name,country] of trip[3]){
+      const key=country+'|'+name;
+      if(!result.has(key)) result.set(key,{name,country,trips:new Set()});
+      result.get(key).trips.add(trip);
+    }
+  }
+  return [...result.values()];
+}
+const dialog=$('#destinations');
+function applyGroup(rows){
+  dialog.close();
+  subset=new Set(rows);
+  selected=null;
+  render();
+  frame(visible);
+}
+function openDestinations(){
+  const stats=destinationStats(visible);
+  const once=stats.filter(d=>d.trips.size===1).length;
+  $('#summary').textContent=stats.length+' unique destinations · '+once+' visited on one journey · '+(stats.length-once)+' on multiple journeys';
+  const years=$('#annual'),directory=$('#directory');
+  years.replaceChildren();
+  directory.replaceChildren();
+  const yearly=unique(visible.map(t=>t[0])).sort((a,b)=>b-a).map(y=>{
+    const rows=visible.filter(t=>t[0]===y);
+    return {y,rows,count:destinationStats(rows).length};
+  });
+  const peak=Math.max(1,...yearly.map(item=>item.count));
+  for(const {y,rows,count} of yearly){
+    const button=document.createElement('button');
+    button.style.setProperty('--year',color(y));
+    button.innerHTML=y+'<span><em style="width:'+100*count/peak+'%"></em></span>'+count;
+    button.setAttribute('aria-label',y+' · '+count+' unique destinations');
+    button.onclick=()=>applyGroup(rows);
+    years.append(button);
+  }
+  const groups=countries(visible).map(country=>({
+    country,items:stats.filter(d=>d.country===country).sort((a,b)=>a.name.localeCompare(b.name))
+  })).sort((a,b)=>b.items.length-a.items.length||a.country.localeCompare(b.country));
+  for(const {country,items} of groups){
+    const group=document.createElement('details');
+    const heading=document.createElement('summary');
+    heading.textContent=country+' · '+items.length;
+    group.append(heading);
+    for(const item of items){
+      const button=document.createElement('button');
+      button.textContent=item.name+' ↗';
+      button.onclick=()=>applyGroup(item.trips);
+      group.append(button);
+    }
+    directory.append(group);
+  }
+  dialog.showModal();
+  dialog.scrollTop=0;
+}
+$('#close').onclick=()=>dialog.close();
 function updateStats(rows){
-  const places=unique(rows.flatMap(t=>t[3].map(([place,country])=>country+'|'+place)));
-  const stats=[[rows.length,'Journey','Journeys'],[countries(rows).length,'Country','Countries'],[places.length,'Place','Places']];
-  $('#stats').innerHTML=stats.map(([n,one,many])=>'<span><strong>'+n+'</strong>'+(n===1?one:many)+'</span>').join('');
+  const n=destinationStats(rows).length;
+  const stats=[[rows.length,'Journey','Journeys'],[countries(rows).length,'Country','Countries']];
+  $('#stats').innerHTML=stats.map(([value,one,many])=>'<span><strong>'+value+'</strong>'+(value===1?one:many)+'</span>').join('')+
+    '<button aria-haspopup="dialog"><strong>'+n+'</strong><span>Unique '+(n===1?'destination':'destinations')+' ↗</span></button>';
+  $('#stats button').onclick=openDestinations;
 }
 const map = L.map('map',{zoomControl:false,zoomSnap:0.1,zoomDelta:1,minZoom:0,maxZoom:10,maxBounds:[[-85,-190],[85,190]],attributionControl:false}).setView([35,20],2);
 L.control.zoom({position:'topright'}).addTo(map);
@@ -52,7 +113,7 @@ fetch('vendor/world.json').then(r=>r.json()).then(data=>{
   land=L.geoJSON(world,{style,interactive:false,renderer:L.canvas()}).addTo(map);
 }).catch(()=>$('#key').textContent='Base map unavailable. Reload to retry.');
 function frame(rows){
-  if(rows.length) map.fitBounds(points(rows),{paddingTopLeft:[39,60],paddingBottomRight:[39,44],maxZoom:rows.length===1 && rows[0][3][0][0]===rows[0][3][0][1]?4:7,animate:false});
+  if(rows.length) map.fitBounds(points(rows),{paddingTopLeft:[39,60],paddingBottomRight:[39,44],maxZoom:rows.length===1 && rows[0][3][0][0]===rows[0][3][0][1]?4:rows.length===1 && rows[0][3].length>1?9:7,animate:false});
   draw();
 }
 function draw(){

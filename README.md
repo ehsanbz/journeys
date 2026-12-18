@@ -19,3 +19,7 @@ The site uses [Leaflet](https://leafletjs.com/), [TopoJSON Client](https://githu
 ## Year colors
 
 Each year has a matching timeline dot and map color. Select a year in the color guide to filter the map and timeline. Select it again to see all years. Multicolor rings show the years represented in a cluster, with one segment per year. The number inside counts journeys.
+
+## Unique destinations
+
+Select Unique destinations in the header to explore the current results by year and country. A place is identified by its name and country. Each place counts once per year and once in the overall total.

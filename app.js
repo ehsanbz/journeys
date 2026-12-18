@@ -22,6 +22,36 @@ for(const y of unique(trips.map(t=>t[0]))){
   chip.onclick=()=>{year.value=year.value===String(y)?'':String(y);filter()};
   $('#years').append(chip);
 }
+function visitHistory(control,name,rows){
+  const years=new Map();
+  for(const [year] of rows) years.set(year,(years.get(year)||0)+1);
+  const title=document.createElement('span');
+  title.textContent=name+' ↗';
+  const total=document.createElement('span');
+  total.className='visit-count';
+  total.textContent=rows.length+(rows.length===1?' visit':' visits');
+  const dates=document.createElement('span');
+  dates.className='visit-years';
+  for(const [year,n] of [...years].sort((a,b)=>a[0]-b[0])){
+    const yearLabel=document.createElement('span');
+    yearLabel.textContent=(year||'Undated')+(n>1?' ×'+n:'');
+    dates.append(yearLabel);
+  }
+  control.append(title,total,dates);
+}
+function setupDirectory(container){
+  const toggle=document.getElementById('expand-places');
+  const groups=[...container.querySelectorAll('details')];
+  toggle.hidden=!groups.length;
+  const sync=()=>toggle.textContent=groups.every(g=>g.open)?'Collapse all countries':'Expand all countries';
+  for(const group of groups) group.ontoggle=sync;
+  toggle.onclick=()=>{
+    const expand=groups.some(g=>!g.open);
+    for(const group of groups) group.open=expand;
+    sync();
+  };
+  sync();
+}
 function destinationStats(rows){
   const result=new Map();
   for(const trip of rows){
@@ -71,12 +101,13 @@ function openDestinations(){
     group.append(heading);
     for(const item of items){
       const button=document.createElement('button');
-      button.textContent=item.name+' ↗';
+      visitHistory(button,item.name,[...item.trips]);
       button.onclick=()=>applyGroup(item.trips);
       group.append(button);
     }
     directory.append(group);
   }
+  setupDirectory(directory);
   dialog.showModal();
   dialog.scrollTop=0;
 }

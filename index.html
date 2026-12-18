@@ -3,8 +3,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Journeys · Ehsan’s travel atlas</title>
 <meta name="description" content="Explore Ehsan’s journeys on a world map and travel timeline, from 1997 onwards.">
-<link rel="stylesheet" href="vendor/leaflet.css"><link rel="stylesheet" href="style.css?v=10">
-<script defer src="vendor/leaflet.js"></script><script defer src="vendor/topo.js"></script><script defer src="trips.js?v=10"></script><script defer src="app.js?v=10"></script>
+<link rel="stylesheet" href="vendor/leaflet.css"><link rel="stylesheet" href="style.css?v=11">
+<script defer src="vendor/leaflet.js"></script><script defer src="vendor/topo.js"></script><script defer src="trips.js?v=11"></script><script defer src="app.js?v=11"></script>
 </head><body>
 <header><svg viewBox="0 0 50 50" width="46" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="25" cy="25" r="22"/><ellipse cx="25" cy="25" rx="11" ry="22"/><path d="M3 25H47M25 3V47M7 13Q25 23 43 13M7 37Q25 27 43 37"/><path d="M4 35L46 13" stroke="#dc5837" stroke-width="4"/></svg>
 <div><h1>Journeys</h1><small>EHSAN’S TRAVEL ATLAS</small></div><div id="stats" aria-live="polite"></div></header>
@@ -20,8 +20,8 @@
 <div id="list"></div></aside></main>
 <dialog id="destinations" aria-labelledby="dest-title">
 <div class="row"><h2 id="dest-title">Unique destinations</h2><button id="close" aria-label="Close">×</button></div>
-<p id="summary"></p><p>Each place counts once across the filtered journeys and once per year visited. Select a year or destination to see its journeys.</p>
+<p id="summary"></p><p>Each journey in the current view counts as one visit per destination. A year marked ×2 means two visits that year. Select a destination to see its journeys.</p>
 <h3>By year</h3><div id="annual"></div>
-<h3>By country</h3><div id="directory"></div>
+<h3>By country</h3><button id="expand-places" type="button">Expand all countries</button><div id="directory"></div>
 </dialog>
 </body></html>

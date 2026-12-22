@@ -84,6 +84,6 @@ const trips = [
 [2011,"Nov","Fasham",[["Fasham","Iran",35.93,51.53]]],
 [2011,"15 May","Bandar Abbas",[["Bandar Abbas","Iran",27.18,56.27]],""],
 [2010,"Oct","Isfahan",[["Isfahan","Iran",32.65,51.67]],"Three-day trip."],
-[2007,"2007","Qeshm",[["Qeshm","Iran",26.95,56.27]],""],
+[2008,"2008","Qom, Yazd, Mahan, Bandar Abbas, Qeshm & Fin (Kashan)",[["Qom","Iran",34.64,50.88],["Yazd","Iran",31.9,54.37],["Mahan","Iran",30.06,57.29],["Bandar Abbas","Iran",27.18,56.27],["Qeshm","Iran",26.95,56.27],["Fin (Kashan)","Iran",33.95,51.37]]],
 [1997,"1997","Tokyo",[["Tokyo","Japan",35.68,139.69]]]
 ];

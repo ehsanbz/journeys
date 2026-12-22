@@ -23,3 +23,5 @@ Each year has a matching timeline dot and map color. Select a year in the color 
 ## Unique destinations
 
 Select Unique destinations in the header to explore the current results by year and country. A place is identified by its name and country. Each place counts once per year and once in the overall total.
+
+Count each itinerary once. Exclude flight connections from destination markers and journey totals.

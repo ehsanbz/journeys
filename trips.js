@@ -42,6 +42,7 @@ const trips = [
 [2022,"Jun","Hamburg to Berlin via Bremen",[["Hamburg","Germany",53.55,9.99],["Bremen","Germany",53.08,8.8],["Berlin","Germany",52.52,13.405]],""],
 [2022,"May","Tehran",[["Tehran","Iran",35.69,51.39]],"A third journey back to Iran."],
 [2022,"Feb","Dubai",[["Hamburg","Germany",53.55,9.99],["Dubai","United Arab Emirates",25.2,55.27]],"Via Hamburg."],
+[2021,"29–30 Dec","Braunschweig",[["Braunschweig","Germany",52.27,10.52]]],
 [2021,"Oct","Tehran",[["Tehran","Iran",35.69,51.39]],"A second journey back to Iran."],
 [2021,"Aug ≈","Frankfurt",[["Frankfurt","Germany",50.11,8.68]]],
 [2021,"Mar","Istanbul",[["Istanbul","Turkey",41.01,28.98]]],
